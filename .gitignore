@@ -1,0 +1,12 @@
+sources/
+analysis/
+results/clean/
+results/*-runtime.json
+results/*-independent.json
+results/reproduced/
+results/linux*/
+__pycache__/
+*.pyc
+.env
+NEXT_STEPS.md
+CONTACT.md

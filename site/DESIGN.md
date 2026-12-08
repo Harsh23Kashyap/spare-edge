@@ -1,0 +1,4 @@
+# One spare sample
+Alternatives considered: varying samples per vertex confounds resource allocation; removing sampled targets tests a paper-stated variant rather than allocation; collision-aware allocation directly asks how to spend a fixed additional request. Choose the latter, with uniform and degree-based strong controls.
+
+Application concept: Spare Edge, a graph sampling desk. Select a saved graph, compare exact outcome distributions and expected recovered optimum, inspect graph edges and sampled-edge outcomes, export an actual case. Separate lower-cost paper baseline from three cost-matched policies. Use a restrained ink and red graph-paper visual concept, accessible tables, progressive methods/evidence, keyboard focus, phone layout, empty/error/recovery states. No live graph-stream or theorem-proof claims. Real exports carry source/protocol hashes. Decisions made under user's authorization to make routine choices; no further approval gate required.

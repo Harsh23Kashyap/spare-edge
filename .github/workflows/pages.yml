@@ -1,0 +1,47 @@
+name: Reproduce and publish Spare Edge
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact fresh-environment reproduction
+        run: |
+          python3 study/run.py --output results/linux1
+          python3 study/check.py results/linux1
+          python3 study/run.py --output results/linux2
+          python3 study/check.py results/linux2
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          original=Path('results/original')
+          files=sorted(original.glob('*.json'))
+          assert len(files)==1024
+          for f in files:
+              assert f.read_bytes()==(Path('results/linux1')/f.name).read_bytes()==(Path('results/linux2')/f.name).read_bytes(),f.name
+          print('1024 scientific files match original and two fresh Linux runs')
+          PYTHON
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-${{ github.run_attempt }}
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}

@@ -1,0 +1,19 @@
+{
+  "analytic_fixture_distributions": 24,
+  "summary_recomputed": true,
+  "graphs_checked": 1023,
+  "matching_masks_independently_checked": 1024,
+  "permutation_reference_graphs": 41,
+  "permutation_reference_method_distributions": 164,
+  "mutations_rejected": [
+    "probability",
+    "matching",
+    "edges",
+    "requests",
+    "expected_size",
+    "success",
+    "ratio",
+    "requests"
+  ],
+  "seconds": 6.845736750008655
+}
